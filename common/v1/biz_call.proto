@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package common.v1;
+
+option go_package = "github.com/zhixingdx/oipivot-api/common/v1;commonv1";
+
+// BizCall 标识一次调用所属的业务。具体操作决定哪些字段必填。
+message BizCall {
+  string service = 1;
+  string action = 2;
+  string biz_id = 3;
+}

@@ -28,9 +28,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// AuditService serves backend producers inside one project. Trusted internal RPC
-// carries the resource tenant in metadata. Deployments may bind producers to
-// workload certificates with mTLS. Platform and tenant frontends use HTTP.
+// 每个 RPC 必须携带唯一的 x-md-global-tenantid，值为 1 至 63 字节可打印 ASCII，禁止首尾空格。
+// 启用 mTLS 时，资源租户须与工作负载证书绑定一致。平台和租户前端通过 HTTP 查询。
 type AuditServiceClient interface {
 	AppendRecords(ctx context.Context, in *AppendRecordsRequest, opts ...grpc.CallOption) (*AppendRecordsResponse, error)
 	ConfirmSoftDelete(ctx context.Context, in *ConfirmSoftDeleteRequest, opts ...grpc.CallOption) (*ConfirmSoftDeleteResponse, error)
@@ -79,9 +78,8 @@ func (c *auditServiceClient) GetPayload(ctx context.Context, in *GetPayloadReque
 // All implementations must embed UnimplementedAuditServiceServer
 // for forward compatibility.
 //
-// AuditService serves backend producers inside one project. Trusted internal RPC
-// carries the resource tenant in metadata. Deployments may bind producers to
-// workload certificates with mTLS. Platform and tenant frontends use HTTP.
+// 每个 RPC 必须携带唯一的 x-md-global-tenantid，值为 1 至 63 字节可打印 ASCII，禁止首尾空格。
+// 启用 mTLS 时，资源租户须与工作负载证书绑定一致。平台和租户前端通过 HTTP 查询。
 type AuditServiceServer interface {
 	AppendRecords(context.Context, *AppendRecordsRequest) (*AppendRecordsResponse, error)
 	ConfirmSoftDelete(context.Context, *ConfirmSoftDeleteRequest) (*ConfirmSoftDeleteResponse, error)
