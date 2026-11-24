@@ -6,8 +6,8 @@ option go_package = "github.com/zhixingdx/oipivot-api/base/audit/v1;auditv1";
 
 import "base/audit/v1/message.proto";
 
-// AuditService accepts authenticated project producers. Credentials bind the
-// project, tenant, service and logical deployment to the transport.
+// 每个 RPC 必须携带唯一的 x-md-global-tenantid，值为 1 至 63 字节可打印 ASCII，禁止首尾空格。
+// 启用 mTLS 时，资源租户须与工作负载证书绑定一致。平台和租户前端通过 HTTP 查询。
 service AuditService {
   rpc AppendRecords(AppendRecordsRequest) returns (AppendRecordsResponse);
   rpc ConfirmSoftDelete(ConfirmSoftDeleteRequest) returns (ConfirmSoftDeleteResponse);

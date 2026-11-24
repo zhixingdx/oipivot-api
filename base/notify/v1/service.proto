@@ -1,0 +1,15 @@
+syntax = "proto3";
+package base.notify.v1;
+
+option go_package = "github.com/zhixingdx/oipivot-api/base/notify/v1;notifyv1";
+
+import "base/notify/v1/message.proto";
+
+// 内部服务代人发送。metadata 须含资源租户 x-md-global-tenantid，以及
+// x-md-global-user-id 或 x-md-global-staff-id。两种人员身份同时存在时归属员工。
+// 人员 ID 由可信调用方从已认证上下文转发；仅有服务身份时返回 UNAUTHENTICATED。
+service NotifyService {
+  rpc SendSmsCode(SendSmsCodeRequest) returns (SendSmsCodeResponse);
+  rpc SendEmailCode(SendEmailCodeRequest) returns (SendEmailCodeResponse);
+  rpc SendEmail(SendEmailRequest) returns (SendEmailResponse);
+}
